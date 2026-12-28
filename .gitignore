@@ -1,0 +1,9 @@
+node_modules
+dist
+.wrangler
+__pycache__
+*.local
+.env*
+.dev.vars*
+.DS_Store
+scripts/private-repos.json

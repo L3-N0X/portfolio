@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "portfolio",
+  "compatibility_date": "2026-12-01",
+  // Set this to false once a custom domain is connected through `routes`.
+  "workers_dev": true,
+  // Only static files, so there is no Worker script.
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "drop-trailing-slash"
+  }
+}

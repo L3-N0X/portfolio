@@ -1,0 +1,178 @@
+@import "@fontsource-variable/anybody/standard.css";
+@import "@fontsource-variable/schibsted-grotesk/index.css";
+
+:root {
+  --sky: #cfd6da;
+  --ink: #0b0b0c;
+  --vinyl: #0b0b0c;
+  --on-vinyl: #f6f7f8;
+  --pad: clamp(1.125rem, 3vw, 3rem);
+  --display: "Anybody Variable", "Arial Black", sans-serif;
+  --text: "Schibsted Grotesk Variable", "Helvetica Neue", sans-serif;
+  --vh: 1vh;
+  color-scheme: light;
+}
+@supports (height: 1lvh) { :root { --vh: 1lvh; } }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--sky); -webkit-text-size-adjust: 100%; }
+body {
+  font: 500 clamp(1rem, 0.92rem + 0.35vw, 1.2rem)/1.45 var(--text);
+  color: var(--ink);
+  overflow-x: clip;
+  touch-action: pan-y; /* sideways drags scratch the record */
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+ul, ol { list-style: none; }
+::selection { background: var(--ink); color: var(--sky); }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 4px; }
+
+/*
+ * Layers, back to front: huge titles, the 3D record, small print, controls.
+ *
+ * With 3D running (html.live) every title and text block is pinned to the
+ * screen and the sections are empty distance to scroll through. Scrolling only
+ * decides which section is up; nothing slides over anything else.
+ */
+#stage { position: fixed; inset: 0; width: 100%; height: calc(100 * var(--vh)); z-index: 1; pointer-events: none; }
+.bar { position: fixed; inset: 0 0 auto; z-index: 3; }
+.player { position: fixed; z-index: 3; }
+
+.live section { height: calc(85 * var(--vh)); }
+.live section.track { height: calc(115 * var(--vh)); }
+.live section.contact { height: calc(100 * var(--vh)); }
+.live .title { position: fixed; z-index: 0; left: var(--pad); top: calc(4rem + 1.5 * var(--vh)); will-change: transform; }
+.live .hero .title { top: calc(4rem + 5 * var(--vh)); }
+.live .front { position: fixed; z-index: 2; inset: 0 0 auto; height: calc(100 * var(--vh)); padding: 0 var(--pad) var(--pad); pointer-events: none; opacity: 0; transition: opacity 0.22s; }
+.live .front.on { opacity: 1; transition: opacity 0.45s 0.08s; }
+.live .front.on > * { pointer-events: auto; }
+/* Until the script has taken over, only the first section shows. */
+.live section:not(.hero) > .title { visibility: hidden; }
+.live .hero .front:not(.off) { opacity: 1; }
+
+/* Plain page, for browsers without WebGL */
+html:not(.live) section { min-height: 100vh; padding: 5rem var(--pad) var(--pad); display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; }
+html:not(.live) .front > * { background: var(--vinyl); color: var(--on-vinyl); padding: 1.5rem; border-radius: 1rem; }
+html:not(.live) .player, html:not(.live) #stage, html:not(.live) #sound, html:not(.live) #drop { display: none; }
+
+.title {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: calc(47 * var(--vh));
+  line-height: 0.74;
+  transform-origin: 0 0;
+  width: max-content;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+  margin-inline: -0.03em;
+  user-select: none;
+}
+
+/* Header */
+.bar { display: flex; justify-content: space-between; align-items: center; padding: 1.1rem var(--pad); font-weight: 650; }
+.bar a, .bar button { text-decoration: none; background: none; border: 0; padding: 0.35rem 0; }
+.bar a:hover, .bar button:hover { text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 2px; }
+.bar nav { display: flex; gap: clamp(1rem, 2.5vw, 2.25rem); }
+#sound { min-width: 3em; text-align: right; }
+
+/* Hero */
+.hero .front { display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 1.6rem; }
+.intro { max-width: 13em; font-size: 1.1em; line-height: 1.36; text-wrap: pretty; }
+.drop {
+  background: var(--ink); color: var(--on-vinyl); border: 0; border-radius: 99px;
+  font-weight: 650; padding: 1.05em 1.7em; white-space: nowrap; transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+}
+.drop:hover { transform: scale(1.05); }
+.drop:active { transform: scale(0.97); }
+
+/* Text that sits on the black vinyl */
+.track .front, .place .front, .sideb .front, .contact .front { color: var(--on-vinyl); }
+.track .front, .place .front, .contact .front { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem 4rem; }
+.track .front { padding-bottom: calc(var(--pad) + 4.8rem); }
+.lead { font-size: 1.18em; line-height: 1.38; max-width: 27em; text-wrap: pretty; }
+.facts { display: flex; flex-wrap: wrap; gap: 0.1rem 1.4rem; margin-top: 0.9rem; color: color-mix(in oklab, var(--sky) 82%, white); }
+.links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.3rem; }
+.pill, .note { border-radius: 99px; padding: 0.5em 1.15em; font-weight: 650; text-decoration: none; }
+.pill { background: var(--sky); color: var(--ink); transition: background 0.2s; }
+.pill:hover { background: white; }
+.note { box-shadow: inset 0 0 0 2px var(--sky); color: var(--sky); }
+.deck { display: grid; grid-template-columns: repeat(2, auto); gap: 0.9rem 2.4rem; flex: none; }
+.deck dt { font-size: 0.82em; color: color-mix(in oklab, var(--sky) 70%, white); }
+.deck dd { font: 800 1.5em/1.1 var(--display); font-stretch: 90%; white-space: nowrap; }
+
+/* The work pages have only a little to say, so they say it bigger. */
+.place .lead { font-size: clamp(1.25rem, 1.75vw, 1.8rem); line-height: 1.32; max-width: 24em; }
+.place .facts { font-weight: 650; }
+
+/* Tracklists */
+.pressing .front { display: flex; align-items: center; padding-block: 3rem 0; }
+.sideb .front { display: flex; align-items: flex-end; }
+.sideb .list { width: 100%; }
+.sheet { width: min(33rem, 40vw); }
+.sheet h2 { font: 850 clamp(1.9rem, 3.1vw, 3rem)/1.02 var(--display); font-stretch: 88%; letter-spacing: -0.015em; text-wrap: balance; }
+.sheet p { margin: 1.1rem 0 1.5rem; max-width: 30em; text-wrap: pretty; }
+.list a { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.42em 0.6em; margin-inline: -0.6em; text-decoration: none; border-radius: 0.5em; font-weight: 650; transition: background 0.15s; }
+.list a:hover, .list a.on, .list a:focus-visible { background: var(--c); color: var(--ink); }
+.list .n { font: 800 1em var(--display); font-variant-numeric: tabular-nums; }
+.two { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.1rem clamp(2rem, 6vw, 6rem); }
+.two a { flex-direction: column; gap: 0; padding-block: 0.38em; }
+.two .d { font-weight: 450; font-size: 0.9em; opacity: 0.8; }
+
+.colophon { font-size: 0.86em; max-width: 19em; text-align: right; opacity: 0.8; }
+
+/* Impressum */
+.bar.still { position: static; }
+.legal { max-width: 44rem; padding: 2.5rem var(--pad) 5rem; }
+.legal h1 { font: 850 clamp(2.4rem, 6vw, 4rem)/1 var(--display); font-stretch: 88%; }
+.legal h1:not(:first-child) { margin-top: 5rem; font-size: clamp(1.9rem, 4vw, 2.8rem); }
+.legal h2 { font-size: 1.15em; font-weight: 700; margin-top: 2.2rem; }
+.legal span { display: block; font: 500 1rem/1.5 var(--text); opacity: 0.7; }
+.legal :is(p, address, ul) { margin-top: 0.6rem; font-style: normal; }
+.legal ul { list-style: disc; padding-left: 1.2em; }
+
+/* Waveform of the current track */
+.player { inset: auto var(--pad) var(--pad); height: 3.4rem; display: flex; align-items: center; gap: 1.5rem; color: var(--on-vinyl); opacity: 0; pointer-events: none; transition: opacity 0.22s; }
+.player.on { opacity: 1; pointer-events: auto; transition: opacity 0.45s 0.08s; }
+#wave { flex: 1; min-width: 0; height: 100%; cursor: ew-resize; touch-action: none; }
+#readout { width: 17.5em; text-align: right; font-weight: 650; white-space: nowrap; font-size: 0.95em; }
+
+body.grab { cursor: grab; }
+body.grabbing, body.grabbing * { cursor: grabbing !important; user-select: none; }
+
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .live .title { top: 4.4rem; }
+  .live .hero .title { top: 5.4rem; }
+  .title { font-size: calc(24 * var(--vh)); }
+  .track .front, .place .front, .contact .front { flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 1.2rem; }
+  .track .front { padding-bottom: calc(var(--pad) + 6.6rem); }
+  .track .front { gap: 1rem; }
+  .hero .front { gap: 1.1rem; }
+  .intro { max-width: 22em; font-size: 1em; }
+  .lead { font-size: 1.06em; }
+  .facts { margin-top: 0.6rem; font-size: 0.94em; }
+  .links { margin-top: 0.9rem; }
+  .deck { grid-template-columns: repeat(4, auto); gap: 0 1.3rem; width: 100%; justify-content: space-between; }
+  .deck dd { font-size: 1.05em; font-stretch: 75%; }
+  .pressing .front { align-items: flex-end; padding-bottom: 1rem; }
+  .sheet { width: 100%; }
+  .sheet p { margin: 0.7rem 0 0.8rem; font-size: 0.95em; }
+  .list a { padding-block: 0.28em; }
+  .two { grid-template-columns: 1fr; }
+  .two a { padding-block: 0.2em; line-height: 1.32; }
+  .two .d { font-size: 0.84em; }
+  .colophon { text-align: left; }
+  .player { flex-direction: column-reverse; align-items: stretch; gap: 0.2rem; height: 4.7rem; }
+  #readout { width: auto; text-align: left; font-size: 0.88em; }
+}
+
+/* Small, short phones */
+@media (max-width: 400px) { .bar { font-size: 0.92em; } .bar nav { gap: 0.8rem; } }
+@media (max-width: 500px) and (max-height: 740px) {
+  .sheet p { display: none; }
+  .sheet h2 { font-size: 1.6rem; margin-bottom: 0.5rem; }
+  .lead { font-size: 1em; }
+  .two .d { display: none; }
+}

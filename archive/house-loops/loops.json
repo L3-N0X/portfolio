@@ -1,0 +1,42 @@
+{
+  "goatty": {
+    "bpm": 127,
+    "seconds": 30.24,
+    "lead": 0.25
+  },
+  "eatme": {
+    "bpm": 122,
+    "seconds": 31.5,
+    "lead": 0.25
+  },
+  "trackbridge": {
+    "bpm": 120,
+    "seconds": 32.0,
+    "lead": 0.25
+  },
+  "eventrox": {
+    "bpm": 119,
+    "seconds": 32.34,
+    "lead": 0.25
+  },
+  "itemguessr": {
+    "bpm": 120,
+    "seconds": 32.0,
+    "lead": 0.25
+  },
+  "obsidian-marker": {
+    "bpm": 118,
+    "seconds": 32.552083333333336,
+    "lead": 0.25
+  },
+  "spicetify-dj-info": {
+    "bpm": 117,
+    "seconds": 32.85333333333333,
+    "lead": 0.25
+  },
+  "minecraft-wiki-mcp": {
+    "bpm": 118,
+    "seconds": 32.552083333333336,
+    "lead": 0.25
+  }
+}
